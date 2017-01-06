@@ -119,6 +119,14 @@ It is important that you mount the volumes below to the `streamcat-nginx` contai
 --mount type=bind,src=/etc/letsencrypt,dst=/etc/letsencrypt
 ```
 
+or alternatively, you can use the standalone server:
+```
+letsencrypt certonly --standalone -d example.com -d www.example.com
+```
+
+This is useful if you don't yet have the nginx container running. For example, nginx will crash if the certs don't exist in the mounted directory.
+
+
 #### Schedule a task to auto-renew certificate.
 * https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-16-04#step-6-set-up-auto-renewal
 
