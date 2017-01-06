@@ -38,6 +38,8 @@ docker service create --name streamcat-nginx \
 docker service create --name streamcat-rtmp \
   --replicas 1 \
   --network streamcat-network \
+  --mount type=bind,src=/opt/letsencrypt,dst=/le-root \
+  --mount type=bind,src=/etc/letsencrypt,dst=/etc/letsencrypt \
   --publish 80:80 \
   --publish 1935:1935 \
   streamcat/streamcat-rtmp:latest
