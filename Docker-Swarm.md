@@ -34,6 +34,8 @@ docker service create --name streamcat-nginx \
   streamcat/streamcat-nginx:latest
 ```
 
+Be sure to setup LetsEncrypt. See below.
+
 ```
 docker service create --name streamcat-rtmp \
   --replicas 1 \
