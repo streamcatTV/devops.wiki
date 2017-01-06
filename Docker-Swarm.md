@@ -43,6 +43,7 @@ docker service create --name streamcat-rtmp \
   --mount type=bind,src=/opt/letsencrypt,dst=/le-root \
   --mount type=bind,src=/etc/letsencrypt,dst=/etc/letsencrypt \
   --publish 80:80 \
+  --publish 443:443 \
   --publish 1935:1935 \
   streamcat/streamcat-rtmp:latest
 ```
